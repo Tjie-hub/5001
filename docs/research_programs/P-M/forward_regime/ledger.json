@@ -2489,6 +2489,42 @@
       "ihsg_regime_at_entry": "BEAR",
       "ihsg_weekly_regime_at_entry": "BEAR",
       "generated_utc": "2026-11-19T02:30:23.849392+00:00"
+    },
+    {
+      "ticker": "JSMR",
+      "entry_date": "2026-11-16",
+      "entry_close": 2660.0,
+      "exit_date": "2026-11-25",
+      "exit_close": 2500.0,
+      "sessions_held": 7,
+      "exit_reason": "atr3_trail",
+      "gross_return": -0.06015,
+      "net_return": -0.06615,
+      "ihsg_entry": 5320.98095703125,
+      "ihsg_exit": 5197.61376953125,
+      "market_return": -0.023185,
+      "excess": -0.042965,
+      "ihsg_regime_at_entry": "BEAR",
+      "ihsg_weekly_regime_at_entry": "BEAR",
+      "generated_utc": "2026-11-27T02:30:29.967149+00:00"
+    },
+    {
+      "ticker": "INOV",
+      "entry_date": "2026-11-17",
+      "entry_close": 151.0,
+      "exit_date": "2026-11-25",
+      "exit_close": 157.0,
+      "sessions_held": 6,
+      "exit_reason": "atr3_trail",
+      "gross_return": 0.039735,
+      "net_return": 0.033735,
+      "ihsg_entry": 5304.7548828125,
+      "ihsg_exit": 5197.61376953125,
+      "market_return": -0.020197,
+      "excess": 0.053932,
+      "ihsg_regime_at_entry": "SIDEWAYS",
+      "ihsg_weekly_regime_at_entry": "BEAR",
+      "generated_utc": "2026-11-27T02:30:29.915362+00:00"
     }
   ],
   "hypothesis_id": "HYP-PM-0010",
@@ -2497,6 +2533,6 @@
   "supersedes": "FWD-PM-REGIME-001",
   "protocol_sha256_at_open": "6e7e1a7b632ef591f6ead576ac9495c8a9b2e38d9759eb3c1a7009d621c5b50d",
   "_amendment_note": "limitations 9 and 10 appended 2026-09-17 after a post-opening execution audit; section 2 specification and section 3 decision rule UNCHANGED. protocol_sha256_at_open preserves the hash as frozen at opening. | 2026-09-17T07:38:52+00:00: added ihsg_regime_at_entry as a recorded attribute (observability, not a spec change); section 2 specification and section 3 decision rule UNCHANGED. | 2026-09-17T08:04:36+00:00: added ihsg_weekly_regime_at_entry (observability); section 2 and section 3 UNCHANGED.",
-  "fingerprint_sha256": "9fcade4833da550dd134e7d7e6aec639fa05163fc3e01a8521a7ff5cade76b49",
-  "last_append_utc": "2026-11-19T02:30:24.161362+00:00"
+  "fingerprint_sha256": "895b13b96f4ac6853ab0c1096e5059d8200bdb3ccfb41ccaff2f3744911ee506",
+  "last_append_utc": "2026-11-27T02:30:30.772595+00:00"
 }
