@@ -267,6 +267,15 @@ def run_broker_flow_fetch():
         if not token or not verify_token(token):
             send_telegram("🔴 <b>Broker Flow Fetch GAGAL</b>\nToken Stockbit expired atau tidak ditemukan.", event="data.token_expired", subject="broker_flow")
             return
+        from stockbit_fetcher import broker_summary_alive
+        alive, why = broker_summary_alive(token)
+        if not alive:
+            logger.warning(f"[{now_str}] Broker flow skipped — marketdetectors returns no data ({why})")
+            send_telegram("🔴 <b>Broker Flow Fetch DILEWATI</b>\n"
+                          "Stockbit <code>marketdetectors</code> mengembalikan data kosong untuk BBCA/BBRI/TLKM "
+                          f"({why}). 917 ticker tidak di-fetch hari ini.",
+                          event="data.flow_fetch_failed")
+            return
         tickers = get_tickers("ALL")
         # Include open paper trade tickers not already in ALL list
         conn_pt = db_connect(DB_PATH)
@@ -359,6 +368,16 @@ def run_broker_period_summary_fetch():
                       "Token Stockbit expired atau tidak ditemukan.", event="data.token_expired", subject="broker_period")
         return
 
+    from stockbit_fetcher import broker_summary_alive
+    alive, why = broker_summary_alive(token)
+    if not alive:
+        logger.warning(f"[{now_str}] Broker period summary skipped — marketdetectors returns no data ({why})")
+        send_telegram("🔴 <b>Broker Period Summary DILEWATI</b>\n"
+                      "Stockbit <code>marketdetectors</code> mengembalikan data kosong "
+                      f"({why}). {len(PERIODS)} periode x semua ticker tidak di-fetch.",
+                      event="data.broker_period_failed")
+        return
+
     tickers = get_tickers("ALL")
     total = 0
     failures = []
@@ -430,14 +449,15 @@ def run_corporate_actions_fetch():
     tickers = get_tickers("ALL")
     total = 0
     failures = []
-    for ticker in tickers:
-        try:
-            summary = run_and_persist_corporate_actions(ticker, token, db_path=DB_PATH)
-            total += summary["count"]
-        except Exception as e:
+    from utils.parallel import map_collect
+    for ticker, summary, e in map_collect(
+            lambda t: run_and_persist_corporate_actions(t, token, db_path=DB_PATH), tickers):
+        if e is not None:
             logger.warning(f"[{dt.now(WIB).strftime('%H:%M')}] Corporate actions "
                           f"'{ticker}' error: {e}")
             failures.append((ticker, str(e)))
+        else:
+            total += summary["count"]
 
     if failures:
         detail = "\n".join(f"  {t}: {err[:150]}" for t, err in failures[:10])
@@ -553,14 +573,15 @@ def run_insider_fetch():
     tickers = get_tickers("ALL")
     total = 0
     failures = []
-    for ticker in tickers:
-        try:
-            summary = run_and_persist_insider(ticker, token, db_path=DB_PATH)
-            total += summary["count"]
-        except Exception as e:
+    from utils.parallel import map_collect
+    for ticker, summary, e in map_collect(
+            lambda t: run_and_persist_insider(t, token, db_path=DB_PATH), tickers):
+        if e is not None:
             logger.warning(f"[{dt.now(WIB).strftime('%H:%M')}] Insider transactions "
                           f"'{ticker}' error: {e}")
             failures.append((ticker, str(e)))
+        else:
+            total += summary["count"]
 
     if failures:
         detail = "\n".join(f"  {t}: {err[:150]}" for t, err in failures[:10])

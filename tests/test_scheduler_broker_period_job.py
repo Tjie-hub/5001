@@ -6,7 +6,16 @@ for the same house style used here.
 """
 from unittest.mock import MagicMock
 
+import pytest
+
 import scheduler.jobs as jobs
+
+
+@pytest.fixture(autouse=True)
+def _broker_endpoint_alive(monkeypatch):
+    """The pre-flight canary (2026-12-08) would hit the real network; these tests are about the
+    per-ticker loop, so default it to alive. Dead-endpoint behaviour has its own test below."""
+    monkeypatch.setattr("stockbit_fetcher.broker_summary_alive", lambda token: (True, "stub"))
 
 
 def test_holiday_skip_prevents_fetch(monkeypatch):
@@ -98,3 +107,20 @@ def test_all_tickers_failing_never_raises(monkeypatch):
     monkeypatch.setattr(jobs, "send_telegram", lambda text, **kw: None)
 
     jobs.run_broker_period_summary_fetch()  # must complete without raising
+
+
+def test_dead_broker_endpoint_skips_the_whole_pass_with_one_alert(monkeypatch):
+    monkeypatch.setattr(jobs, "_holiday_skip", lambda name: False)
+    monkeypatch.setattr("stockbit_fetcher.extract_token_from_chrome", lambda: "tok")
+    monkeypatch.setattr("stockbit_fetcher.verify_token", lambda tok: True)
+    monkeypatch.setattr("stockbit_fetcher.broker_summary_alive", lambda token: (False, "BBCA: empty"))
+    monkeypatch.setattr("stockbit_fetcher.get_tickers", lambda cat: pytest.fail("must not enumerate tickers"))
+    called = MagicMock()
+    monkeypatch.setattr("stockbit_broker_period.run_and_persist_broker_period", called)
+    alerts = []
+    monkeypatch.setattr(jobs, "send_telegram", lambda text, **kw: alerts.append(text))
+
+    jobs.run_broker_period_summary_fetch()
+
+    called.assert_not_called()
+    assert len(alerts) == 1 and "DILEWATI" in alerts[0]

@@ -763,6 +763,42 @@ class RateLimitExceeded(Exception):
     """
 
 
+BROKER_CANARIES = ("BBCA", "BBRI", "TLKM")
+
+
+def broker_summary_alive(token, canaries=BROKER_CANARIES):
+    """Cheap pre-flight for the broker jobs (2026-12-08): is `marketdetectors` serving data at all?
+
+    Since ~2026-12-03 it answers HTTP 200 with every array empty — for every ticker and every
+    date — so a full-universe pass (917 tickers, x3 periods for the period summary) made
+    thousands of requests that saved nothing, and each run looked like a success. Three liquid
+    names always have a broker table on a trading day; if none does, skip the pass.
+    Returns (alive, detail). A transport error counts as 'unknown' -> alive, so a network blip
+    never suppresses a healthy run."""
+    seen = []
+    for t in canaries:
+        try:
+            r = requests.get(
+                f"{STOCKBIT_BASE}/marketdetectors/{t}",
+                params={"transaction_type": "TRANSACTION_TYPE_NET", "market_board": "MARKET_BOARD_REGULER",
+                        "investor_type": "INVESTOR_TYPE_ALL", "limit": 25},
+                headers={"Authorization": f"Bearer {token}", "User-Agent": "Mozilla/5.0",
+                         "Origin": "https://stockbit.com", "Referer": "https://stockbit.com/"},
+                timeout=15,
+            )
+        except Exception as e:
+            return True, f"canary {t} unreachable ({type(e).__name__}) - assuming alive"
+        if r.status_code != 200:
+            seen.append(f"{t}: HTTP {r.status_code}")
+            continue
+        bs = (r.json().get("data") or {}).get("broker_summary") or {}
+        if bs.get("brokers_buy") or bs.get("brokers_sell"):
+            return True, f"canary {t} ok"
+        seen.append(f"{t}: empty")
+        time.sleep(0.3)
+    return False, "; ".join(seen)
+
+
 def fetch_broker_flow(token, ticker, date=None):
     """Fetch broker net buy/sell summary from marketdetectors endpoint.
 

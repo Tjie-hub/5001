@@ -74,7 +74,7 @@ def test_one_ticker_failure_does_not_block_the_rest(monkeypatch):
 
     jobs.run_corporate_actions_fetch()  # must not raise
 
-    assert calls == ["BBCA", "TLKM", "GOTO"]  # every ticker still attempted
+    assert sorted(calls) == ["BBCA", "GOTO", "TLKM"]  # every ticker still attempted (parallel: order is free)
     assert len(alerts) == 1
     assert "TLKM" in alerts[0]
 
