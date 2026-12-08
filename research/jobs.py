@@ -181,6 +181,65 @@ def refresh_wf_scores():
         _wf_lock_release(DB_PATH)
 
 
+_BT_OHLCV: dict = {}          # forked workers read this copy-on-write instead of pickling 959 frames
+
+
+def _backtest_one(ticker):
+    """Best-strategy backtest for one ticker -> (best_strategy, return, win_rate, sharpe, trades,
+    profitable, regime), or None when the ticker has too little history or errors. Pure function of
+    the ticker's frame, so serial and parallel runs are identical."""
+    try:
+        from research.walkforward_multi import run_all_strategies
+        from engine.regime_filter import detect_regime
+        df = _BT_OHLCV[ticker]
+        if len(df) < 60:
+            return None
+        strat_results = run_all_strategies(df, capital=50_000_000)
+        best = max(strat_results, key=lambda x: x['total_return_pct'])
+        try:
+            regime = detect_regime(df)
+        except Exception:
+            regime = "UNCERTAIN"
+        return (best['strategy'], best['total_return_pct'], best['win_rate'],
+                best.get('sharpe', 0), best.get('total_trades', 0),
+                int(best['total_return_pct'] > 0), regime)
+    except Exception:
+        return None
+
+
+def _backtest_workers() -> int:
+    """2 by default: the box has 4 cores and the live app runs on it while this cron is still
+    going at market open (it took ~2h serial). BACKTEST_CACHE_WORKERS=1 restores the serial path."""
+    try:
+        return max(1, min(4, int(os.getenv("BACKTEST_CACHE_WORKERS", "2"))))
+    except ValueError:
+        return 2
+
+
+def _backtest_rows(ohlcv_map: dict, workers: int | None = None):
+    """Yield (ticker, row) in ohlcv_map order for every ticker that produced a result."""
+    global _BT_OHLCV
+    workers = workers or _backtest_workers()
+    _BT_OHLCV = ohlcv_map
+    tickers = list(ohlcv_map)
+    try:
+        if workers <= 1:
+            results = map(_backtest_one, tickers)
+        else:
+            import multiprocessing
+            from concurrent.futures import ProcessPoolExecutor
+            ex = ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork"))
+            try:
+                results = list(ex.map(_backtest_one, tickers, chunksize=8))
+            finally:
+                ex.shutdown(wait=True)
+        for ticker, row in zip(tickers, results):
+            if row is not None:
+                yield ticker, row
+    finally:
+        _BT_OHLCV = {}
+
+
 def _refresh_backtest_cache():
     try:
         from research.walkforward_multi import run_all_strategies
@@ -200,26 +259,10 @@ def _refresh_backtest_cache():
                 )""")
             ensure_column(conn, "backtest_cache", "run_id")   # audit R-4 provenance
             ohlcv_map = _load_ohlcv_bulk(final_only=True)  # research: no partial bars (plan 2A)
-            computed = 0
             rows_to_insert = []
-            for ticker, df in ohlcv_map.items():
-                try:
-                    if len(df) < 60:
-                        continue
-                    strat_results = run_all_strategies(df, capital=50_000_000)
-                    best = max(strat_results, key=lambda x: x['total_return_pct'])
-                    try:
-                        regime = detect_regime(df)
-                    except Exception:
-                        regime = "UNCERTAIN"
-                    rows_to_insert.append((
-                        ticker, today, best['strategy'], best['total_return_pct'],
-                        best['win_rate'], best.get('sharpe', 0), best.get('total_trades', 0),
-                        int(best['total_return_pct'] > 0), regime, run.run_id,
-                    ))
-                    computed += 1
-                except Exception:
-                    pass
+            for ticker, row in _backtest_rows(ohlcv_map):
+                rows_to_insert.append((ticker, today) + row[:7] + (run.run_id,))
+            computed = len(rows_to_insert)
             conn.executemany("""
                 INSERT OR REPLACE INTO backtest_cache
                 (ticker, computed_date, best_strategy, best_return, win_rate, sharpe,
