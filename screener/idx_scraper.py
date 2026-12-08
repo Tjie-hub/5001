@@ -13,7 +13,8 @@ import sqlite3
 from data.db import connect as db_connect
 from data import tradebook_cache
 import requests
-from datetime import date as dt_date
+from datetime import date as dt_date, datetime as dt_datetime, time as dt_time, timedelta
+from zoneinfo import ZoneInfo
 from data.fetcher import load_all_tickers
 
 logger = logging.getLogger(__name__)
@@ -55,6 +56,102 @@ def _fetch_tradebook_status(ticker: str, token: str) -> tuple[int | None, dict |
 def _fetch_tradebook_raw(ticker: str, token: str) -> dict | None:
     """Fetch raw 1m tradebook data from Stockbit. Returns data dict or None."""
     return _fetch_tradebook_status(ticker, token)[1]
+
+
+_WIB = ZoneInfo("Asia/Jakarta")
+_MARKET_CLOSE = dt_time(16, 15)        # same post-close bound as data.tradebook_cache
+_CB_CACHE: dict = {}                   # (ticker, trade_date) -> (fetched_at, ohlcv); in-process only
+
+
+def _chartbit_cache_get(ticker: str, trade_date: str, now: dt_datetime):
+    """A post-close (or past-session) chartbit result is final for that day, so the 16:15 EOD
+    pass, the 17:30 retry and any re-run share one download. A mid-session result is never
+    reused — it is a moving snapshot."""
+    hit = _CB_CACHE.get((ticker, trade_date))
+    if not hit:
+        return None
+    fetched_at, ohlcv = hit
+    if fetched_at.date() > dt_date.fromisoformat(trade_date) or fetched_at.time() >= _MARKET_CLOSE:
+        return ohlcv
+    return None
+
+
+def _chartbit_applicable(trade_date: str, now: dt_datetime) -> bool:
+    """No candles exist for a weekend, a future date, or today before the 09:00 open."""
+    day = dt_date.fromisoformat(trade_date)
+    if day.weekday() >= 5 or day > now.date():
+        return False
+    return not (day == now.date() and now.time() < dt_time(9, 0))
+
+
+def _fetch_chartbit_ohlcv(ticker: str, token: str, trade_date: str) -> dict:
+    """Daily OHLCV from Stockbit's 1-minute chartbit candles (fallback, 2026-12-08).
+
+    WHY: from 2026-12-03 `/order-trade/trade-book/chart` answers HTTP 200 with every
+    array empty for most tickers, which the tradebook path reads as "did not trade" —
+    EOD finalisation was refused (12/917 tickers) and bars stranded provisional.
+    `/chartbit/{sym}/price/intraday` still serves the full session on the same bearer
+    token (volume is in shares, like the tradebook lots).
+
+    API convention (same as the stockbit-fetch skill): from = NEWER bound, to = OLDER
+    bound, epoch seconds. For today `from` is capped at now — a bound in the future
+    is rejected with 400 "date is after today".
+    Returns an empty OHLCV on any failure; never raises.
+    """
+    try:
+        now = dt_datetime.now(_WIB)
+        if not _chartbit_applicable(trade_date, now):
+            return _empty_ohlcv()
+        cached = _chartbit_cache_get(ticker, trade_date, now)
+        if cached is not None:
+            return cached
+        day = dt_date.fromisoformat(trade_date)
+        start = dt_datetime.combine(day, dt_time(0), _WIB)
+        upper = min(start + timedelta(days=1), now)
+        r = requests.get(
+            f"{STOCKBIT_BASE}/chartbit/{ticker}/price/intraday",
+            params={"from": int(upper.timestamp()), "to": int(start.timestamp()), "limit": 0},
+            headers={**_SB_HEADERS, "Authorization": f"Bearer {token}"},
+            timeout=15,
+        )
+        if r.status_code != 200:
+            logger.info(f"[scraper] {ticker}: chartbit HTTP {r.status_code}")
+            return _empty_ohlcv()
+        bars = ((r.json().get("data") or {}).get("chartbit")) or []
+        def _n(v):
+            # the API mixes numeric and string-typed fields (volume arrives as "1000")
+            try:
+                return int(float(v))
+            except (TypeError, ValueError):
+                return 0
+
+        bars = sorted((b for b in bars if _n(b.get("close")) and b.get("datetime")),
+                      key=lambda b: b["datetime"])
+        if not bars:
+            return _empty_ohlcv()
+        out = {
+            "open":   _n(bars[0].get("open")),
+            "high":   max(_n(b.get("high")) for b in bars),
+            "low":    min(_n(b.get("low")) for b in bars if _n(b.get("low"))),
+            "close":  _n(bars[-1].get("close")),
+            "volume": sum(_n(b.get("volume")) for b in bars),
+        }
+        _CB_CACHE[(ticker, trade_date)] = (now, out)
+        if len(_CB_CACHE) > 4000:                      # ~4 sessions of the 917-ticker universe
+            for k in sorted(_CB_CACHE, key=lambda k: _CB_CACHE[k][0])[:1000]:
+                _CB_CACHE.pop(k, None)
+        return out
+    except Exception as e:
+        logger.error(f"[scraper] chartbit error {ticker}: {e}")
+        return _empty_ohlcv()
+
+
+_EMPTY_STREAK_LIMIT = 20
+_REPROBE_EVERY = 50
+
+
+def _tradebook_has_ticks(data) -> bool:
+    return bool(data and data.get("buy") and data.get("prices"))
 
 
 def _ticks_from_raw(ticker: str, data: dict, trade_date: str) -> list:
@@ -129,6 +226,7 @@ def fetch_all_stockbit(
     progress_cb=None,
     statuses: dict | None = None,
     reuse_after=None,
+    chartbit_fallback: bool = True,
 ) -> tuple[dict, dict]:
     """
     Fetch tradebook for all tickers in one pass.
@@ -146,14 +244,27 @@ def fetch_all_stockbit(
     ohlcv_all = {}
     ticks_all = {}
     total = len(tickers)
+    fallback_n = 0
+    empty_streak = 0                   # consecutive HTTP-200-but-empty tradebook payloads
+    skipped_tradebook = 0
 
     for i, ticker in enumerate(tickers):
         logger.info(f"[scraper] {ticker} ({i+1}/{total})")
         cached = tradebook_cache.get(ticker, reuse_after) if reuse_after is not None else None
+        # Tradebook is dead for the whole run (2026-12-03 outage: ~95% empty): after
+        # _EMPTY_STREAK_LIMIT empties in a row stop paying one wasted request per ticker, but
+        # re-probe every _REPROBE_EVERY tickers so a recovery is noticed mid-run.
+        bypass = (chartbit_fallback and cached is None and empty_streak >= _EMPTY_STREAK_LIMIT
+                  and (i % _REPROBE_EVERY) != 0)
         if cached is not None:
             status, data = 200, cached
+        elif bypass:
+            status, data = 200, None
+            skipped_tradebook += 1
         else:
             status, data = _fetch_tradebook_status(ticker, token)
+            if status == 200:
+                empty_streak = 0 if _tradebook_has_ticks(data) else empty_streak + 1
         if statuses is not None:
             statuses[ticker] = status
         if data:
@@ -162,13 +273,24 @@ def fetch_all_stockbit(
             ticks = []
         ticks_all[ticker] = ticks
         ohlcv_all[ticker] = _ohlcv_from_ticks(ticks)
+        if status == 200 and not ohlcv_all[ticker].get('close') and chartbit_fallback:
+            # Empty tradebook payload (HTTP 200): no ticks, but the day's candles exist.
+            # OHLCV only — flow/tick consumers keep seeing [] rather than invented ticks.
+            if cached is None:
+                time.sleep(delay)
+            fb = _fetch_chartbit_ohlcv(ticker, token, trade_date)
+            if fb.get('close'):
+                ohlcv_all[ticker] = fb
+                fallback_n += 1
         if progress_cb:
             progress_cb(ticker, i + 1, total)
-        if i < total - 1 and cached is None:
+        if i < total - 1 and cached is None and not bypass:
             time.sleep(delay)
 
     filled = sum(1 for v in ohlcv_all.values() if v.get('close'))
-    logger.info(f"[scraper] Done: {filled}/{total} tickers with data")
+    logger.info(f"[scraper] Done: {filled}/{total} tickers with data"
+                + (f" ({fallback_n} via chartbit fallback, {skipped_tradebook} tradebook calls skipped)"
+                   if fallback_n else ""))
     return ohlcv_all, ticks_all
 
 

@@ -51,6 +51,7 @@ def test_scraper_reuses_a_recent_payload_without_requesting(monkeypatch):
     calls = []
     monkeypatch.setattr(idx_scraper, "_fetch_tradebook_status", lambda t, tok: calls.append(t) or (200, PAYLOAD))
     monkeypatch.setattr(idx_scraper.time, "sleep", lambda s: None)
+    monkeypatch.setattr(idx_scraper, "_fetch_chartbit_ohlcv", lambda *a, **k: idx_scraper._empty_ohlcv())
     statuses = {}
     idx_scraper.fetch_all_stockbit(["BBCA", "TLKM"], "tok", trade_date="2026-10-15",
                                    statuses=statuses, reuse_after=tc.recent())
