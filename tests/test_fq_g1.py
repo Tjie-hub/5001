@@ -139,6 +139,10 @@ def test_formation_ignores_next_month_prices(G1, monkeypatch):
     assert set(a[0]) == HIGH
 
 
-def test_main_refuses_until_registered(G1):
-    assert G1.REG_SHA256 is None
-    assert G1.main([]) == 2
+def test_registration_pin_matches_registered_file(G1):
+    # HYP-PM-0023 was registered (D-115, ad05040) and G1 has run (G1_RESULT_20261029...).
+    # The old "refuses until registered" test asserted REG_SHA256 is None, which stopped being
+    # true at registration. Do NOT call G1.main() here: it would launch the one-shot G1 run.
+    import hashlib
+    assert G1.REG_SHA256 and G1.REG.exists()
+    assert hashlib.sha256(G1.REG.read_bytes()).hexdigest() == G1.REG_SHA256
