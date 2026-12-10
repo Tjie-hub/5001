@@ -1,0 +1,11 @@
+# IDX — daily prune of stale Claude Code temp folders (2026-12-10). Why: old
+# session folders filled the 2.9 GB per-user quota on the /tmp tmpfs and every
+# write failed with EDQUOT; see scripts/ops/prune_claude_tmp.py. Install as a
+# --user unit: see deploy/systemd/README.md.
+[Unit]
+Description=Prune Claude Code temp folders idle for 3+ days
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/idx-walkforward-5001
+ExecStart=%h/idx-walkforward-5001/scripts/cron_wrap.sh claude_tmp_prune venv/bin/python3 scripts/ops/prune_claude_tmp.py

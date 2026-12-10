@@ -52,3 +52,26 @@ rm ~/.config/systemd/user/idx-db-backup{,-research}.{service,timer} ~/.config/sy
 systemctl --user daemon-reload
 ```
 Then restore the 3 lines from `deploy/crontab`'s git history and reinstall with `crontab deploy/crontab`.
+
+## Claude Code temp prune (`idx-claude-tmp-prune`, 2026-12-10)
+
+`/tmp` is a RAM tmpfs with a per-user quota (systemd sets it to 80% of the mount: 2931 MB). On
+2026-12-10 old Claude Code session folders under `/tmp/claude-1000` (one was 1.4 GB) filled it, and
+every write failed with `Disk quota exceeded`, even though `df` still showed free space. Three
+layers now prevent a repeat:
+
+1. Claude Code writes to `CLAUDE_CODE_TMPDIR=~/.cache/claude-tmp` (home SSD, no quota), set in
+   `~/.bashrc` and `~/.config/environment.d/claude.conf`. The 500 GB disk was ruled out: it is
+   NTFS over FUSE (chmod does nothing, so temp output would be readable by every local account)
+   and it is mounted `nofail`.
+2. This timer runs `scripts/ops/prune_claude_tmp.py` daily at 06:20 and removes session folders
+   idle for 3+ days, in both `/tmp/claude-<uid>` and the new location.
+3. `idx-disk-guard` also checks `/tmp` and reads the user quota from the kernel. It warns at 75%
+   and goes critical at 90%.
+
+```bash
+cp deploy/systemd/idx-claude-tmp-prune.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now idx-claude-tmp-prune.timer
+venv/bin/python scripts/ops/prune_claude_tmp.py --dry-run   # see what it would remove
+```

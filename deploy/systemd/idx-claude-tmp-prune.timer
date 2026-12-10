@@ -1,0 +1,9 @@
+[Unit]
+Description=Timer for the daily Claude Code temp prune
+
+[Timer]
+OnCalendar=*-*-* 06:20
+Persistent=true
+
+[Install]
+WantedBy=timers.target
