@@ -135,8 +135,10 @@ W=/home/tjiesar/idx-walkforward-5001/scripts/cron_wrap.sh
 
 # ── Owner to-do scheduled jobs (J1–J5; installed 2026-10-07, J2 omitted — one-shot) ──
 # Box timezone is Asia/Jakarta (WIB): every time field below is WIB-local.
-# J1 08:30 WIB daily — owner to-do reminders (digest tier via ops.owner_reminders)
-30 8 * * * cd $D && $W owner_reminders venv/bin/python3 scripts/ops/owner_reminders.py
+# J1 08:35 WIB daily — owner to-do reminders (digest tier via ops.owner_reminders).
+# (was 08:30; moved 2026-11-29 to clear the same-minute collision with token_preopen_check,
+#  which must finish before the 08:50 OHLCV fetch — audit of schedulers 2026-11-29)
+35 8 * * * cd $D && $W owner_reminders venv/bin/python3 scripts/ops/owner_reminders.py
 # J3 17:15 WIB weekdays — {FQ} month-end keystats snapshot (ops.fq_snapshot, digest)
 15 17 * * 1-5 cd $D && $W fq_snapshot_monthend venv/bin/python3 scripts/ops/fq_snapshot_monthend.py
 # J4 17:30 WIB Fridays — forward-ledger push, branch-guarded (ops.ledger_push, alert tier)
@@ -154,3 +156,7 @@ W=/home/tjiesar/idx-walkforward-5001/scripts/cron_wrap.sh
 */10 * * * * (echo "=== $(date '+\%F \%T') SAMPEL ==="; mtr -rwc 20 -n 8.8.8.8) >> ~/mtr-log.txt 2>&1
 # idx_external (research paths 1/4, 2026-10-09): off-hours only, after 5001/jurnal26 broker jobs (18:30-21:00). Remove these lines to stop.
 0 22 * * 1-5 cd "/home/tjiesar/10 Projects/idx-walkforward-5001" && venv/bin/python /home/tjiesar/idx_external/status/snap_status.py >> /home/tjiesar/idx_external/status/cron.log 2>&1
+# IDX30 minute top-up (2026-12-08): chartbit on the repo token (scripts/ops/idx30_minute_topup.py).
+# The old 18:30 stockbit-fetch `autologin` was REMOVED: a credential login revokes the repo token, which
+# failed the 20:15/20:20/20:25/20:30 broker/corporate-action/insider jobs every evening from 2026-11-27.
+0 19 * * 1-5 cd "/home/tjiesar/idx-walkforward-5001" && /home/tjiesar/idx-walkforward-5001/scripts/cron_wrap.sh idx30_minute_topup venv/bin/python3 scripts/ops/idx30_minute_topup.py
