@@ -71,6 +71,70 @@ def test_cron_wrap_exempts_disk_guard_job():
     assert re.search(r"\|disk_guard[|)]", src)
 
 
+# --- /tmp per-user quota (2026-12-10) -------------------------------------
+# /tmp is a tmpfs with a per-user quota (systemd: 80% of the mount, 2931 MB
+# here). On 2026-12-10 it filled while df still showed 733 MB free and the
+# mount check above stayed silent: every write failed with EDQUOT.
+
+def _quota_run(used_mb, hard_mb=1000, **kw):
+    sent = []
+    rc = chk.check(paths=(), quota_paths=("/tmp",),
+                   quota_fn=lambda path: (used_mb * 1024 ** 2, hard_mb * 1024 ** 2),
+                   send=lambda msg, **k: sent.append((msg, k)), **kw)
+    return rc, sent
+
+
+def test_quota_below_warn_is_silent():
+    rc, sent = _quota_run(740)
+    assert rc == 0 and sent == []
+
+
+def test_quota_warn_names_the_failure_mode():
+    rc, sent = _quota_run(750)
+    assert rc == 0 and len(sent) == 1
+    msg, kw = sent[0]
+    assert kw["event"] == "system.disk_low"
+    assert kw["subject"] == "/tmp:quota:warn"
+    assert "75%" in msg and "Disk quota exceeded" in msg
+
+
+def test_quota_critical_has_its_own_subject():
+    _, sent = _quota_run(900)
+    assert sent[0][1]["subject"] == "/tmp:quota:critical"
+    assert "CRITICAL" in sent[0][0]
+
+
+def test_quota_unavailable_is_skipped_quietly():
+    sent = []
+    rc = chk.check(paths=(), quota_paths=("/tmp",), quota_fn=lambda path: None,
+                   send=lambda msg, **k: sent.append((msg, k)))
+    assert rc == 0 and sent == []
+
+
+def test_quota_check_is_opt_in_so_callers_stay_hermetic():
+    """check() must not read the real host quota unless asked to."""
+    called = []
+    chk.check(paths=(), quota_fn=lambda path: called.append(path),
+              send=lambda msg, **k: None)
+    assert called == []
+
+
+def test_user_quota_never_raises():
+    assert chk.user_quota("/definitely/not/here") is None
+
+
+def test_production_run_watches_tmp_mount_and_quota():
+    assert "/" in chk.PATHS and "/tmp" in chk.PATHS
+    assert "/tmp" in chk.QUOTA_PATHS
+
+
+def test_backup_hint_only_on_the_root_mount():
+    sent = []
+    chk.check(paths=("/tmp",), usage_fn=_usage(92),
+              send=lambda msg, **k: sent.append((msg, k)))
+    assert "nightly backup" not in sent[0][0]
+
+
 def test_systemd_unit_pair_exists_and_is_persistent():
     svc = (ROOT / "deploy" / "systemd" / "idx-disk-guard.service").read_text()
     tmr = (ROOT / "deploy" / "systemd" / "idx-disk-guard.timer").read_text()
