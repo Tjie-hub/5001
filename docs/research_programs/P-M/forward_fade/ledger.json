@@ -42933,6 +42933,1846 @@
       },
       "censored": false,
       "generated_utc": "2026-12-07T02:35:21.202335+00:00"
+    },
+    {
+      "ticker": "SURI",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 68.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 61.0,
+          "gross_return": -0.102941,
+          "net_return": -0.108941,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.09865,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.05911
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 67.0,
+          "gross_return": -0.014706,
+          "net_return": -0.020706,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.058637,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.026619
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 62.0,
+          "gross_return": -0.088235,
+          "net_return": -0.094235,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.146468,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": -0.098497
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.186788+00:00"
+    },
+    {
+      "ticker": "UNSP",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 252.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 226.0,
+          "gross_return": -0.103175,
+          "net_return": -0.109175,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.098884,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.059343
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 236.0,
+          "gross_return": -0.063492,
+          "net_return": -0.069492,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.107423,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.075406
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 222.0,
+          "gross_return": -0.119048,
+          "net_return": -0.125048,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.17728,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": -0.129309
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.198231+00:00"
+    },
+    {
+      "ticker": "UVCR",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 177.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 181.0,
+          "gross_return": 0.022599,
+          "net_return": 0.016599,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": 0.02689,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": 0.06643
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 171.0,
+          "gross_return": -0.033898,
+          "net_return": -0.039898,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.077829,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.045812
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 173.0,
+          "gross_return": -0.022599,
+          "net_return": -0.028599,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.080831,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": -0.03286
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.198979+00:00"
+    },
+    {
+      "ticker": "VERN",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 167.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 150.0,
+          "gross_return": -0.101796,
+          "net_return": -0.107796,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.097506,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.057965
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 141.0,
+          "gross_return": -0.155689,
+          "net_return": -0.161689,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.19962,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.167602
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 121.0,
+          "gross_return": -0.275449,
+          "net_return": -0.281449,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.333682,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": -0.285711
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.202485+00:00"
+    },
+    {
+      "ticker": "VKTR",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 286.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 230.0,
+          "gross_return": -0.195804,
+          "net_return": -0.201804,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.191513,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.151973
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 330.0,
+          "gross_return": 0.153846,
+          "net_return": 0.147846,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": 0.109915,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": 0.141933
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 314.0,
+          "gross_return": 0.097902,
+          "net_return": 0.091902,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": 0.03967,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": 0.087641
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.203712+00:00"
+    },
+    {
+      "ticker": "WIFI",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 925.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 840.0,
+          "gross_return": -0.091892,
+          "net_return": -0.097892,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.087601,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.04806
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 825.0,
+          "gross_return": -0.108108,
+          "net_return": -0.114108,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.152039,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.120022
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 890.0,
+          "gross_return": -0.037838,
+          "net_return": -0.043838,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.09607,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": -0.048099
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.204658+00:00"
+    },
+    {
+      "ticker": "YELO",
+      "signal_date": "2026-11-02",
+      "entry_date": "2026-11-03",
+      "entry_open": 58.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-09",
+          "exit_close": 54.0,
+          "gross_return": -0.068966,
+          "net_return": -0.074966,
+          "ihsg_return": -0.010291,
+          "excess_ihsg": -0.064675,
+          "ewbook_return": -0.049831,
+          "excess_ewbook": -0.025134
+        },
+        "10": {
+          "exit_date": "2026-11-16",
+          "exit_close": 57.0,
+          "gross_return": -0.017241,
+          "net_return": -0.023241,
+          "ihsg_return": 0.037931,
+          "excess_ihsg": -0.061173,
+          "ewbook_return": 0.005914,
+          "excess_ewbook": -0.029155
+        },
+        "20": {
+          "exit_date": "2026-11-30",
+          "exit_close": 59.0,
+          "gross_return": 0.017241,
+          "net_return": 0.011241,
+          "ihsg_return": 0.052232,
+          "excess_ihsg": -0.040991,
+          "ewbook_return": 0.004262,
+          "excess_ewbook": 0.00698
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.208913+00:00"
+    },
+    {
+      "ticker": "TBIG",
+      "signal_date": "2026-11-03",
+      "entry_date": "2026-11-04",
+      "entry_open": 980.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-10",
+          "exit_close": 1000.0,
+          "gross_return": 0.020408,
+          "net_return": 0.014408,
+          "ihsg_return": 0.055336,
+          "excess_ihsg": -0.040928,
+          "ewbook_return": 0.043776,
+          "excess_ewbook": -0.029368
+        },
+        "10": {
+          "exit_date": "2026-11-17",
+          "exit_close": 1125.0,
+          "gross_return": 0.147959,
+          "net_return": 0.141959,
+          "ihsg_return": 0.092197,
+          "excess_ihsg": 0.049763,
+          "ewbook_return": 0.096399,
+          "excess_ewbook": 0.04556
+        },
+        "20": {
+          "exit_date": "2026-12-01",
+          "exit_close": 1365.0,
+          "gross_return": 0.392857,
+          "net_return": 0.386857,
+          "ihsg_return": 0.127491,
+          "excess_ihsg": 0.259366,
+          "ewbook_return": 0.103308,
+          "excess_ewbook": 0.28355
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.190617+00:00"
+    },
+    {
+      "ticker": "TSPC",
+      "signal_date": "2026-11-03",
+      "entry_date": "2026-11-04",
+      "entry_open": 2250.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-10",
+          "exit_close": 2230.0,
+          "gross_return": -0.008889,
+          "net_return": -0.014889,
+          "ihsg_return": 0.055336,
+          "excess_ihsg": -0.070225,
+          "ewbook_return": 0.043776,
+          "excess_ewbook": -0.058665
+        },
+        "10": {
+          "exit_date": "2026-11-17",
+          "exit_close": 2250.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.092197,
+          "excess_ihsg": -0.098197,
+          "ewbook_return": 0.096399,
+          "excess_ewbook": -0.102399
+        },
+        "20": {
+          "exit_date": "2026-12-01",
+          "exit_close": 2250.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.127491,
+          "excess_ihsg": -0.133491,
+          "ewbook_return": 0.103308,
+          "excess_ewbook": -0.109308
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.192975+00:00"
+    },
+    {
+      "ticker": "UDNG",
+      "signal_date": "2026-11-03",
+      "entry_date": "2026-11-04",
+      "entry_open": 236.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-10",
+          "exit_close": 226.0,
+          "gross_return": -0.042373,
+          "net_return": -0.048373,
+          "ihsg_return": 0.055336,
+          "excess_ihsg": -0.103709,
+          "ewbook_return": 0.043776,
+          "excess_ewbook": -0.092149
+        },
+        "10": {
+          "exit_date": "2026-11-17",
+          "exit_close": 206.0,
+          "gross_return": -0.127119,
+          "net_return": -0.133119,
+          "ihsg_return": 0.092197,
+          "excess_ihsg": -0.225315,
+          "ewbook_return": 0.096399,
+          "excess_ewbook": -0.229518
+        },
+        "20": {
+          "exit_date": "2026-12-01",
+          "exit_close": 248.0,
+          "gross_return": 0.050847,
+          "net_return": 0.044847,
+          "ihsg_return": 0.127491,
+          "excess_ihsg": -0.082644,
+          "ewbook_return": 0.103308,
+          "excess_ewbook": -0.05846
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.197870+00:00"
+    },
+    {
+      "ticker": "SUPA",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 328.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 324.0,
+          "gross_return": -0.012195,
+          "net_return": -0.018195,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": -0.041542,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": -0.027753
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 326.0,
+          "gross_return": -0.006098,
+          "net_return": -0.012098,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.062022,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.062054
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 414.0,
+          "gross_return": 0.262195,
+          "net_return": 0.256195,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": 0.168918,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": 0.185072
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.186515+00:00"
+    },
+    {
+      "ticker": "TBIG",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 965.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 1095.0,
+          "gross_return": 0.134715,
+          "net_return": 0.128715,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": 0.105368,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": 0.119157
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 1160.0,
+          "gross_return": 0.202073,
+          "net_return": 0.196073,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": 0.146148,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": 0.146116
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 1365.0,
+          "gross_return": 0.414508,
+          "net_return": 0.408508,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": 0.321231,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": 0.337384
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.190924+00:00"
+    },
+    {
+      "ticker": "TINS",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 3460.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 3600.0,
+          "gross_return": 0.040462,
+          "net_return": 0.034462,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": 0.011116,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": 0.024905
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 3220.0,
+          "gross_return": -0.069364,
+          "net_return": -0.075364,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.125288,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.12532
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 3180.0,
+          "gross_return": -0.080925,
+          "net_return": -0.086925,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": -0.174202,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": -0.158048
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.191955+00:00"
+    },
+    {
+      "ticker": "TSPC",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 2260.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 2200.0,
+          "gross_return": -0.026549,
+          "net_return": -0.032549,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": -0.055895,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": -0.042107
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 2260.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.055924,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.055956
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 2260.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": -0.093277,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": -0.077123
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.196401+00:00"
+    },
+    {
+      "ticker": "TUGU",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 1255.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 1205.0,
+          "gross_return": -0.039841,
+          "net_return": -0.045841,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": -0.069187,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": -0.055399
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 1230.0,
+          "gross_return": -0.01992,
+          "net_return": -0.02592,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.075845,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.075876
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 1215.0,
+          "gross_return": -0.031873,
+          "net_return": -0.037873,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": -0.12515,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": -0.108996
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.197104+00:00"
+    },
+    {
+      "ticker": "UCID",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 390.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 396.0,
+          "gross_return": 0.015385,
+          "net_return": 0.009385,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": -0.013962,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": -0.000173
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 384.0,
+          "gross_return": -0.015385,
+          "net_return": -0.021385,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.071309,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.071341
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 380.0,
+          "gross_return": -0.025641,
+          "net_return": -0.031641,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": -0.118918,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": -0.102764
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.197525+00:00"
+    },
+    {
+      "ticker": "UNSP",
+      "signal_date": "2026-11-04",
+      "entry_date": "2026-11-05",
+      "entry_open": 248.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-11",
+          "exit_close": 228.0,
+          "gross_return": -0.080645,
+          "net_return": -0.086645,
+          "ihsg_return": 0.023347,
+          "excess_ihsg": -0.109992,
+          "ewbook_return": 0.009558,
+          "excess_ewbook": -0.096203
+        },
+        "10": {
+          "exit_date": "2026-11-18",
+          "exit_close": 222.0,
+          "gross_return": -0.104839,
+          "net_return": -0.110839,
+          "ihsg_return": 0.049924,
+          "excess_ihsg": -0.160763,
+          "ewbook_return": 0.049956,
+          "excess_ewbook": -0.160795
+        },
+        "20": {
+          "exit_date": "2026-12-02",
+          "exit_close": 226.0,
+          "gross_return": -0.08871,
+          "net_return": -0.09471,
+          "ihsg_return": 0.087277,
+          "excess_ihsg": -0.181987,
+          "ewbook_return": 0.071123,
+          "excess_ewbook": -0.165833
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.198526+00:00"
+    },
+    {
+      "ticker": "SURI",
+      "signal_date": "2026-11-05",
+      "entry_date": "2026-11-06",
+      "entry_open": 61.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-12",
+          "exit_close": 64.0,
+          "gross_return": 0.04918,
+          "net_return": 0.04318,
+          "ihsg_return": 0.059538,
+          "excess_ihsg": -0.016358,
+          "ewbook_return": 0.05978,
+          "excess_ewbook": -0.0166
+        },
+        "10": {
+          "exit_date": "2026-11-19",
+          "exit_close": 64.0,
+          "gross_return": 0.04918,
+          "net_return": 0.04318,
+          "ihsg_return": 0.048086,
+          "excess_ihsg": -0.004906,
+          "ewbook_return": 0.064609,
+          "excess_ewbook": -0.021429
+        },
+        "20": {
+          "exit_date": "2026-12-03",
+          "exit_close": 60.0,
+          "gross_return": -0.016393,
+          "net_return": -0.022393,
+          "ihsg_return": 0.092276,
+          "excess_ihsg": -0.114669,
+          "ewbook_return": 0.099947,
+          "excess_ewbook": -0.122341
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.187025+00:00"
+    },
+    {
+      "ticker": "TSPC",
+      "signal_date": "2026-11-05",
+      "entry_date": "2026-11-06",
+      "entry_open": 2220.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-12",
+          "exit_close": 2220.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.059538,
+          "excess_ihsg": -0.065538,
+          "ewbook_return": 0.05978,
+          "excess_ewbook": -0.06578
+        },
+        "10": {
+          "exit_date": "2026-11-19",
+          "exit_close": 2230.0,
+          "gross_return": 0.004505,
+          "net_return": -0.001495,
+          "ihsg_return": 0.048086,
+          "excess_ihsg": -0.049582,
+          "ewbook_return": 0.064609,
+          "excess_ewbook": -0.066105
+        },
+        "20": {
+          "exit_date": "2026-12-03",
+          "exit_close": 2260.0,
+          "gross_return": 0.018018,
+          "net_return": 0.012018,
+          "ihsg_return": 0.092276,
+          "excess_ihsg": -0.080258,
+          "ewbook_return": 0.099947,
+          "excess_ewbook": -0.087929
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.196738+00:00"
+    },
+    {
+      "ticker": "WIFI",
+      "signal_date": "2026-11-05",
+      "entry_date": "2026-11-06",
+      "entry_open": 780.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-12",
+          "exit_close": 740.0,
+          "gross_return": -0.051282,
+          "net_return": -0.057282,
+          "ihsg_return": 0.059538,
+          "excess_ihsg": -0.11682,
+          "ewbook_return": 0.05978,
+          "excess_ewbook": -0.117062
+        },
+        "10": {
+          "exit_date": "2026-11-19",
+          "exit_close": 825.0,
+          "gross_return": 0.057692,
+          "net_return": 0.051692,
+          "ihsg_return": 0.048086,
+          "excess_ihsg": 0.003606,
+          "ewbook_return": 0.064609,
+          "excess_ewbook": -0.012917
+        },
+        "20": {
+          "exit_date": "2026-12-03",
+          "exit_close": 905.0,
+          "gross_return": 0.160256,
+          "net_return": 0.154256,
+          "ihsg_return": 0.092276,
+          "excess_ihsg": 0.061981,
+          "ewbook_return": 0.099947,
+          "excess_ewbook": 0.054309
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.204967+00:00"
+    },
+    {
+      "ticker": "TEBE",
+      "signal_date": "2026-11-06",
+      "entry_date": "2026-11-09",
+      "entry_open": 1375.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-13",
+          "exit_close": 1660.0,
+          "gross_return": 0.207273,
+          "net_return": 0.201273,
+          "ihsg_return": 0.051599,
+          "excess_ihsg": 0.149674,
+          "ewbook_return": 0.067288,
+          "excess_ewbook": 0.133985
+        },
+        "10": {
+          "exit_date": "2026-11-20",
+          "exit_close": 1420.0,
+          "gross_return": 0.032727,
+          "net_return": 0.026727,
+          "ihsg_return": 0.012624,
+          "excess_ihsg": 0.014104,
+          "ewbook_return": 0.032777,
+          "excess_ewbook": -0.00605
+        },
+        "20": {
+          "exit_date": "2026-12-04",
+          "exit_close": 1755.0,
+          "gross_return": 0.276364,
+          "net_return": 0.270364,
+          "ihsg_return": 0.064641,
+          "excess_ihsg": 0.205722,
+          "ewbook_return": 0.070884,
+          "excess_ewbook": 0.19948
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.191370+00:00"
+    },
+    {
+      "ticker": "TGUK",
+      "signal_date": "2026-11-06",
+      "entry_date": "2026-11-09",
+      "entry_open": 73.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-13",
+          "exit_close": 86.0,
+          "gross_return": 0.178082,
+          "net_return": 0.172082,
+          "ihsg_return": 0.051599,
+          "excess_ihsg": 0.120483,
+          "ewbook_return": 0.067288,
+          "excess_ewbook": 0.104794
+        },
+        "10": {
+          "exit_date": "2026-11-20",
+          "exit_close": 106.0,
+          "gross_return": 0.452055,
+          "net_return": 0.446055,
+          "ihsg_return": 0.012624,
+          "excess_ihsg": 0.433431,
+          "ewbook_return": 0.032777,
+          "excess_ewbook": 0.413278
+        },
+        "20": {
+          "exit_date": "2026-12-04",
+          "exit_close": 94.0,
+          "gross_return": 0.287671,
+          "net_return": 0.281671,
+          "ihsg_return": 0.064641,
+          "excess_ihsg": 0.21703,
+          "ewbook_return": 0.070884,
+          "excess_ewbook": 0.210787
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.191667+00:00"
+    },
+    {
+      "ticker": "VERN",
+      "signal_date": "2026-11-06",
+      "entry_date": "2026-11-09",
+      "entry_open": 143.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-13",
+          "exit_close": 143.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.051599,
+          "excess_ihsg": -0.057599,
+          "ewbook_return": 0.067288,
+          "excess_ewbook": -0.073288
+        },
+        "10": {
+          "exit_date": "2026-11-20",
+          "exit_close": 117.0,
+          "gross_return": -0.181818,
+          "net_return": -0.187818,
+          "ihsg_return": 0.012624,
+          "excess_ihsg": -0.200442,
+          "ewbook_return": 0.032777,
+          "excess_ewbook": -0.220595
+        },
+        "20": {
+          "exit_date": "2026-12-04",
+          "exit_close": 119.0,
+          "gross_return": -0.167832,
+          "net_return": -0.173832,
+          "ihsg_return": 0.064641,
+          "excess_ihsg": -0.238473,
+          "ewbook_return": 0.070884,
+          "excess_ewbook": -0.244716
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.202816+00:00"
+    },
+    {
+      "ticker": "WIFI",
+      "signal_date": "2026-11-06",
+      "entry_date": "2026-11-09",
+      "entry_open": 810.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-13",
+          "exit_close": 885.0,
+          "gross_return": 0.092593,
+          "net_return": 0.086593,
+          "ihsg_return": 0.051599,
+          "excess_ihsg": 0.034994,
+          "ewbook_return": 0.067288,
+          "excess_ewbook": 0.019305
+        },
+        "10": {
+          "exit_date": "2026-11-20",
+          "exit_close": 815.0,
+          "gross_return": 0.006173,
+          "net_return": 0.000173,
+          "ihsg_return": 0.012624,
+          "excess_ihsg": -0.012451,
+          "ewbook_return": 0.032777,
+          "excess_ewbook": -0.032604
+        },
+        "20": {
+          "exit_date": "2026-12-04",
+          "exit_close": 885.0,
+          "gross_return": 0.092593,
+          "net_return": 0.086593,
+          "ihsg_return": 0.064641,
+          "excess_ihsg": 0.021951,
+          "ewbook_return": 0.070884,
+          "excess_ewbook": 0.015709
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.208411+00:00"
+    },
+    {
+      "ticker": "BDKR",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 115.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 112.0,
+          "gross_return": -0.026087,
+          "net_return": -0.032087,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.07607,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.085465
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 112.0,
+          "gross_return": -0.026087,
+          "net_return": -0.032087,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.055443,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.070276
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 125.0,
+          "gross_return": 0.086957,
+          "net_return": 0.080957,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.029712,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.031697
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.137449+00:00"
+    },
+    {
+      "ticker": "CENT",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 62.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 68.0,
+          "gross_return": 0.096774,
+          "net_return": 0.090774,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.046791,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.037396
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 74.0,
+          "gross_return": 0.193548,
+          "net_return": 0.187548,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.164192,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.14936
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 75.0,
+          "gross_return": 0.209677,
+          "net_return": 0.203677,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.152432,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.154418
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.142564+00:00"
+    },
+    {
+      "ticker": "DSSA",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 695.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 720.0,
+          "gross_return": 0.035971,
+          "net_return": 0.029971,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.014012,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.023407
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 665.0,
+          "gross_return": -0.043165,
+          "net_return": -0.049165,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.072521,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.087354
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 570.0,
+          "gross_return": -0.179856,
+          "net_return": -0.185856,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.237101,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.235115
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.149009+00:00"
+    },
+    {
+      "ticker": "EURO",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 795.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 895.0,
+          "gross_return": 0.125786,
+          "net_return": 0.119786,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.075803,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.066408
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 790.0,
+          "gross_return": -0.006289,
+          "net_return": -0.012289,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.035645,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.050478
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 670.0,
+          "gross_return": -0.157233,
+          "net_return": -0.163233,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.214478,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.212492
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.150403+00:00"
+    },
+    {
+      "ticker": "GEMS",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 6750.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 7025.0,
+          "gross_return": 0.040741,
+          "net_return": 0.034741,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.009242,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.018637
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 6925.0,
+          "gross_return": 0.025926,
+          "net_return": 0.019926,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.00343,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.018263
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 6825.0,
+          "gross_return": 0.011111,
+          "net_return": 0.005111,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.046134,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.044148
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.154814+00:00"
+    },
+    {
+      "ticker": "HAJJ",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 81.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 88.0,
+          "gross_return": 0.08642,
+          "net_return": 0.08042,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.036437,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.027042
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 88.0,
+          "gross_return": 0.08642,
+          "net_return": 0.08042,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.057064,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.042231
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 102.0,
+          "gross_return": 0.259259,
+          "net_return": 0.253259,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.202014,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.204
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.155963+00:00"
+    },
+    {
+      "ticker": "IFSH",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 780.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 745.0,
+          "gross_return": -0.044872,
+          "net_return": -0.050872,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.094855,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.10425
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 820.0,
+          "gross_return": 0.051282,
+          "net_return": 0.045282,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.021926,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.007093
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 795.0,
+          "gross_return": 0.019231,
+          "net_return": 0.013231,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.038014,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.036028
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.160675+00:00"
+    },
+    {
+      "ticker": "IRSX",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 171.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 198.0,
+          "gross_return": 0.157895,
+          "net_return": 0.151895,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.107912,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.098517
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 191.0,
+          "gross_return": 0.116959,
+          "net_return": 0.110959,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.087603,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.07277
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 236.0,
+          "gross_return": 0.380117,
+          "net_return": 0.374117,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.322872,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.324858
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.162198+00:00"
+    },
+    {
+      "ticker": "MHKI",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 95.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 94.0,
+          "gross_return": -0.010526,
+          "net_return": -0.016526,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.060509,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.069904
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 95.0,
+          "gross_return": 0.0,
+          "net_return": -0.006,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.029356,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.044189
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 103.0,
+          "gross_return": 0.084211,
+          "net_return": 0.078211,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.026966,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.028951
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.168705+00:00"
+    },
+    {
+      "ticker": "MITI",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 204.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 226.0,
+          "gross_return": 0.107843,
+          "net_return": 0.101843,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.05786,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.048465
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 206.0,
+          "gross_return": 0.009804,
+          "net_return": 0.003804,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.019552,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.034385
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 206.0,
+          "gross_return": 0.009804,
+          "net_return": 0.003804,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.047441,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.045455
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.172364+00:00"
+    },
+    {
+      "ticker": "NEST",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 510.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 444.0,
+          "gross_return": -0.129412,
+          "net_return": -0.135412,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.179395,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.18879
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 316.0,
+          "gross_return": -0.380392,
+          "net_return": -0.386392,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.409748,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.424581
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 286.0,
+          "gross_return": -0.439216,
+          "net_return": -0.445216,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.496461,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.494475
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.174124+00:00"
+    },
+    {
+      "ticker": "PTRO",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 2150.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 2400.0,
+          "gross_return": 0.116279,
+          "net_return": 0.110279,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.066296,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.056901
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 2460.0,
+          "gross_return": 0.144186,
+          "net_return": 0.138186,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.11483,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.099997
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 2310.0,
+          "gross_return": 0.074419,
+          "net_return": 0.068419,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": 0.017174,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": 0.019159
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.180073+00:00"
+    },
+    {
+      "ticker": "SGER",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 625.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 640.0,
+          "gross_return": 0.024,
+          "net_return": 0.018,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": -0.025983,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": -0.035378
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 590.0,
+          "gross_return": -0.056,
+          "net_return": -0.062,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": -0.085356,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": -0.100189
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 620.0,
+          "gross_return": -0.008,
+          "net_return": -0.014,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.065245,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.063259
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.184675+00:00"
+    },
+    {
+      "ticker": "VICI",
+      "signal_date": "2026-11-09",
+      "entry_date": "2026-11-10",
+      "entry_open": 860.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-16",
+          "exit_close": 950.0,
+          "gross_return": 0.104651,
+          "net_return": 0.098651,
+          "ihsg_return": 0.043983,
+          "excess_ihsg": 0.054668,
+          "ewbook_return": 0.053378,
+          "excess_ewbook": 0.045273
+        },
+        "10": {
+          "exit_date": "2026-11-23",
+          "exit_close": 905.0,
+          "gross_return": 0.052326,
+          "net_return": 0.046326,
+          "ihsg_return": 0.023356,
+          "excess_ihsg": 0.02297,
+          "ewbook_return": 0.038189,
+          "excess_ewbook": 0.008137
+        },
+        "20": {
+          "exit_date": "2026-12-07",
+          "exit_close": 840.0,
+          "gross_return": -0.023256,
+          "net_return": -0.029256,
+          "ihsg_return": 0.051245,
+          "excess_ihsg": -0.080501,
+          "ewbook_return": 0.049259,
+          "excess_ewbook": -0.078515
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.203189+00:00"
+    },
+    {
+      "ticker": "ASLI",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 189.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 199.0,
+          "gross_return": 0.05291,
+          "net_return": 0.04691,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": 0.014674,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": 0.001798
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 208.0,
+          "gross_return": 0.100529,
+          "net_return": 0.094529,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": 0.074585,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": 0.0702
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 212.0,
+          "gross_return": 0.121693,
+          "net_return": 0.115693,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": 0.074144,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": 0.081629
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.132021+00:00"
+    },
+    {
+      "ticker": "BLUE",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 1935.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 2000.0,
+          "gross_return": 0.033592,
+          "net_return": 0.027592,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": -0.004644,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": -0.017521
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 1900.0,
+          "gross_return": -0.018088,
+          "net_return": -0.024088,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": -0.044032,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": -0.048417
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 1900.0,
+          "gross_return": -0.018088,
+          "net_return": -0.024088,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": -0.065637,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": -0.058151
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.138590+00:00"
+    },
+    {
+      "ticker": "BRPT",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 820.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 710.0,
+          "gross_return": -0.134146,
+          "net_return": -0.140146,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": -0.172382,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": -0.185259
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 680.0,
+          "gross_return": -0.170732,
+          "net_return": -0.176732,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": -0.196676,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": -0.201061
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 690.0,
+          "gross_return": -0.158537,
+          "net_return": -0.164537,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": -0.206086,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": -0.1986
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.139575+00:00"
+    },
+    {
+      "ticker": "HOPE",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 149.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 170.0,
+          "gross_return": 0.14094,
+          "net_return": 0.13494,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": 0.102704,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": 0.089827
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 148.0,
+          "gross_return": -0.006711,
+          "net_return": -0.012711,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": -0.032655,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": -0.037041
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 147.0,
+          "gross_return": -0.013423,
+          "net_return": -0.019423,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": -0.060972,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": -0.053486
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.156720+00:00"
+    },
+    {
+      "ticker": "IFSH",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 780.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 735.0,
+          "gross_return": -0.057692,
+          "net_return": -0.063692,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": -0.095928,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": -0.108805
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 770.0,
+          "gross_return": -0.012821,
+          "net_return": -0.018821,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": -0.038765,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": -0.04315
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 785.0,
+          "gross_return": 0.00641,
+          "net_return": 0.00041,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": -0.041139,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": -0.033653
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.160978+00:00"
+    },
+    {
+      "ticker": "KOTA",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 55.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 65.0,
+          "gross_return": 0.181818,
+          "net_return": 0.175818,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": 0.143583,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": 0.130706
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 59.0,
+          "gross_return": 0.072727,
+          "net_return": 0.066727,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": 0.046783,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": 0.042398
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 69.0,
+          "gross_return": 0.254545,
+          "net_return": 0.248545,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": 0.206996,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": 0.214482
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.166982+00:00"
+    },
+    {
+      "ticker": "WBSA",
+      "signal_date": "2026-11-10",
+      "entry_date": "2026-11-11",
+      "entry_open": 324.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-17",
+          "exit_close": 406.0,
+          "gross_return": 0.253086,
+          "net_return": 0.247086,
+          "ihsg_return": 0.032236,
+          "excess_ihsg": 0.214851,
+          "ewbook_return": 0.045112,
+          "excess_ewbook": 0.201974
+        },
+        "10": {
+          "exit_date": "2026-11-24",
+          "exit_close": 446.0,
+          "gross_return": 0.376543,
+          "net_return": 0.370543,
+          "ihsg_return": 0.019944,
+          "excess_ihsg": 0.350599,
+          "ewbook_return": 0.024329,
+          "excess_ewbook": 0.346214
+        },
+        "20": {
+          "exit_date": "2026-12-08",
+          "exit_close": 450.0,
+          "gross_return": 0.388889,
+          "net_return": 0.382889,
+          "ihsg_return": 0.041549,
+          "excess_ihsg": 0.34134,
+          "ewbook_return": 0.034064,
+          "excess_ewbook": 0.348825
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-09T02:35:41.204167+00:00"
+    },
+    {
+      "ticker": "MEDC",
+      "signal_date": "2026-11-11",
+      "entry_date": "2026-11-12",
+      "entry_open": 1170.0,
+      "horizons": {
+        "5": {
+          "exit_date": "2026-11-18",
+          "exit_close": 1165.0,
+          "gross_return": -0.004274,
+          "net_return": -0.010274,
+          "ihsg_return": 0.025071,
+          "excess_ihsg": -0.035344,
+          "ewbook_return": 0.032165,
+          "excess_ewbook": -0.042438
+        },
+        "10": {
+          "exit_date": "2026-11-25",
+          "exit_close": 1185.0,
+          "gross_return": 0.012821,
+          "net_return": 0.006821,
+          "ihsg_return": 0.015253,
+          "excess_ihsg": -0.008432,
+          "ewbook_return": 0.01314,
+          "excess_ewbook": -0.00632
+        },
+        "20": {
+          "exit_date": "2026-12-09",
+          "exit_close": 1230.0,
+          "gross_return": 0.051282,
+          "net_return": 0.045282,
+          "ihsg_return": 0.027946,
+          "excess_ihsg": 0.017336,
+          "ewbook_return": 0.013572,
+          "excess_ewbook": 0.03171
+        }
+      },
+      "censored": false,
+      "generated_utc": "2026-12-11T02:35:43.917971+00:00"
     }
   ],
   "hypothesis_id": "HYP-PM-0012",
@@ -42940,6 +44780,6 @@
   "first_eligible_entry": "2026-09-22",
   "registered_under": "D-052",
   "supersedes": null,
-  "fingerprint_sha256": "f308fe86c52bced692d5883b5a8f3e297d578c86d620b034ff414dc9c6ee1482",
-  "last_append_utc": "2026-12-07T02:35:21.248754+00:00"
+  "fingerprint_sha256": "7c13760c882b444902fcbb82960fd43314a1748d1758a4e4965358fe636569ea",
+  "last_append_utc": "2026-12-11T02:35:43.995977+00:00"
 }
